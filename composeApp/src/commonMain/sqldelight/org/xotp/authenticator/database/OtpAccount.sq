@@ -1,0 +1,48 @@
+CREATE TABLE OtpAccount (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    accountName TEXT NOT NULL,
+    issuer TEXT NOT NULL,
+    note TEXT,
+    sharedSecret TEXT NOT NULL,
+    type TEXT NOT NULL,
+    hashFunction TEXT NOT NULL,
+    period INTEGER NOT NULL DEFAULT 30,
+    usageCount INTEGER DEFAULT 0,
+    digits INTEGER NOT NULL DEFAULT 6
+);
+
+selectAll:
+SELECT * FROM OtpAccount;
+
+selectByAccountName:
+SELECT *
+FROM OtpAccount
+WHERE accountName = ?;
+
+insertAccount:
+INSERT INTO OtpAccount (
+    accountName, issuer, note, sharedSecret, type, hashFunction, period,  usageCount, digits
+    ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? );
+
+editAccount:
+UPDATE OtpAccount
+SET
+accountName = ?,
+issuer = ?,
+note = ?,
+sharedSecret = ?,
+type = ?,
+hashFunction = ?,
+period = ?,
+usageCount = ?,
+digits = ?
+WHERE id = ?;
+
+updateCounter:
+UPDATE OtpAccount
+    SET usageCount = usageCount + 1
+    WHERE id = ?;
+
+deleteAccount:
+DELETE FROM OtpAccount
+WHERE id = ?;
